@@ -533,10 +533,9 @@
       }
 
       const combinedInstruction = chosen.map((c, i) => `${i + 1}) ${c.mediaInstruction}`).join(' | ');
+      const joinedPoints = chosen.map((c) => c.snippet).join('; ');
       const assembledMessage =
-        `Oi, [Nome]! Claro, vou te explicar tudo certinho sobre a [Modelo]:\n\n` +
-        chosen.map((c) => c.snippet).join('\n') +
-        `\n\nFicou mais alguma dúvida ou já posso verificar a melhor condição para entrega em [Cidade]? ⚡`;
+        `Oi, [Nome]! Sobre a [Modelo]: ${joinedPoints}. ⚡\nFicou alguma dúvida ou já vemos a entrega em [Cidade]?`;
 
       const isUnlocked = !!unlockedMap.builder_custom;
       outCard.className = `read-lock-card ${isUnlocked ? 'unlocked' : ''}`;

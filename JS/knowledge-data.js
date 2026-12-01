@@ -606,8 +606,8 @@ window.MUNDIAL_DATA = {
       stage: '1º Contato',
       title: 'Abertura Padrão (1 Clique CRM)',
       badge: 'Recomendado',
-      note: 'Dispare primeiro o Catálogo da cidade + Áudio 1 Min no ícone de raio (/), depois mande esta mensagem curta:',
-      text: 'Olá, [Nome]! Tudo bem? Seja bem-vindo(a) à Mundial Mobilidade Elétrica! ⚡\nAcabei de te enviar o catálogo de [Cidade] e um áudio explicando como funciona.\nVocê busca a scooter mais para trabalho ou dia a dia?'
+      note: 'Dispare primeiro o Catálogo da cidade + Áudio 1 Min no ícone de raio (/), depois mande:',
+      text: 'Olá, [Nome]! Acabei de enviar o catálogo de [Cidade] e um áudio rápido explicando tudo. ⚡\nVocê busca a scooter mais para trabalho ou dia a dia?'
     },
     {
       id: 'sc-abertura-2',
@@ -615,31 +615,31 @@ window.MUNDIAL_DATA = {
       title: 'Abertura Direta com Preço Inicial',
       badge: 'Alta Velocidade',
       note: 'Ideal para leads que chegam perguntando direto "qual o valor?"',
-      text: 'Olá, [Nome]! Nossos modelos em [Cidade] partem de [Valor] à pronta entrega, sem CNH e sem emplacamento!\nMandei o catálogo com preços e um áudio explicativo, dá uma olhada — qual modelo mais chamou sua atenção?'
+      text: 'Olá, [Nome]! Em [Cidade] nossos modelos partem de [Valor] à pronta entrega, sem CNH e sem placa! ⚡\nMandei o catálogo e um áudio rápido — qual modelo você curtiu mais?'
     },
     {
       id: 'sc-abertura-3',
       stage: '1º Contato',
-      title: 'Abertura Consultiva (Playbook Alta Performance)',
+      title: 'Abertura Consultiva',
       badge: 'Consultivo',
       note: 'Foca em descobrir imediatamente se o lead já tem preferência:',
-      text: 'Olá, [Nome]! Vi que você se interessou pelas scooters da Mundial. Você já tem um modelo específico em mente ou quer que eu te mostre as nossas opções mais vendidas em [Cidade]?'
+      text: 'Olá, [Nome]! Vi seu interesse nas scooters elétricas da Mundial em [Cidade]. ⚡\nJá tem um modelo em mente ou quer ver as mais vendidas?'
     },
     {
       id: 'sc-qual-mulher',
       stage: 'Qualificação',
-      title: 'Qualificação — Persona Mulher / Mãe Prática',
+      title: 'Qualificação — Mulher / Mãe Prática',
       badge: 'Persona 1',
       note: 'Destaque leveza, cesta/baú e zero burocracia:',
-      text: 'Nossas scooters são super leves, já vêm com baú/cesta para mochila ou compras e não precisam de CNH!\nVocê pretende usar mais para levar os filhos ou ir para o trabalho?'
+      text: 'Nossas scooters são super leves, vêm com baú/cesta e não precisam de CNH!\nVocê pretende usar mais para levar os filhos ou ir ao trabalho?'
     },
     {
       id: 'sc-qual-homem',
       stage: 'Qualificação',
-      title: 'Qualificação — Persona Homem / Economia',
+      title: 'Qualificação — Homem / Economia',
       badge: 'Persona 2',
       note: 'Destaque eliminação total de combustível, óleo e IPVA:',
-      text: 'Com ela você elimina gasto com gasolina, óleo e IPVA, carregando na tomada comum por menos de R$ 1,50!\nVocê costuma rodar quantos km por dia mais ou menos?'
+      text: 'Com ela você zera gasolina, óleo e IPVA, carregando na tomada por menos de R$ 1,50!\nQuantos km você costuma rodar por dia mais ou menos?'
     },
     {
       id: 'sc-transicao-ligacao',
@@ -647,7 +647,7 @@ window.MUNDIAL_DATA = {
       title: 'Ponte para Ligação Ativa (Lead Quente)',
       badge: 'ALERTA: LIGUE!',
       note: 'Assim que o cliente perguntar de parcela, prazo ou entrega: PARE DE DIGITAR E LIGUE!',
-      text: 'Perfeito, [Nome]! O modelo [Modelo] temos a pronta entrega em [Cidade] por [Valor] à vista ou em até 12x no cartão.\nVou te dar uma ligadinha rápida de 2 min para explicar certinho a entrega, tudo bem?'
+      text: 'Perfeito, [Nome]! Temos a [Modelo] em [Cidade] por [Valor] à vista ou até 12x no cartão.\nVou te ligar rapidinho (2 min) para explicar a entrega, tudo bem?'
     },
     {
       id: 'sc-delivery-oferta',
@@ -655,7 +655,7 @@ window.MUNDIAL_DATA = {
       title: 'Oferta de Delivery (Pagamento na Entrega — COD)',
       badge: 'CAMINHO IDEAL',
       note: 'Venda quase certa! Só use COD nas cidades com entrega grátis.',
-      text: 'Consigo colocar sua [Modelo] na rota de entrega aí em [Cidade] sem taxa, e você só paga na hora que receber a moto montada na sua porta!\nQual seu endereço completo com ponto de referência?'
+      text: 'Coloco sua [Modelo] na rota de [Cidade] sem taxa e você só paga na entrega montada! ⚡\nQual seu endereço completo com ponto de referência?'
     },
     {
       id: 'sc-delivery-dados',
@@ -663,7 +663,7 @@ window.MUNDIAL_DATA = {
       title: 'Coleta de Dados para Pedido / Recibo',
       badge: 'Obrigatório',
       note: 'Colete todos os campos + localização (pin) e envie no grupo operacional:',
-      text: 'Excelente escolha, [Nome]! Para eu gerar seu recibo e reservar sua [Modelo] na rota de entrega, me preenche só esses dados por favor:\n\n• Nome completo:\n• E-mail:\n• Telefone:\n• Endereço completo + ponto de referência:\n• Localização (pin do WhatsApp):\n• Forma de pagamento (PIX ou Cartão):'
+      text: 'Show, [Nome]! Para reservar sua [Modelo] e gerar o recibo, me manda Nome, E-mail e Telefone.\nEnvia também o endereço + localização (pin) e se paga no PIX ou Cartão!'
     },
     {
       id: 'sc-delivery-interior',
@@ -671,7 +671,7 @@ window.MUNDIAL_DATA = {
       title: 'Fechamento para Interior (Barco / Transportadora)',
       badge: 'Pgto Antecipado',
       note: 'Para Barcarena, Bragança, Salinópolis, Paragominas, Tabatinga, Manicoré, Oriximiná:',
-      text: 'Conseguimos enviar sua [Modelo] para [Cidade] sim (via barco/transportadora saindo da nossa base)!\nNesse caso o frete fica por conta do cliente e o pagamento é feito antecipado (PIX ou cartão) para liberarmos o embarque. Qual cor você prefere reservar?'
+      text: 'Enviamos sua [Modelo] para [Cidade] via barco/transportadora (pagamento antecipado + frete cliente).\nQual cor você prefere reservar para embarcarmos?'
     },
     {
       id: 'sc-loja-convite',
@@ -679,7 +679,7 @@ window.MUNDIAL_DATA = {
       title: 'Convite para Loja Física (Escolha Dupla)',
       badge: 'Prova Física',
       note: 'Nunca deixe o horário aberto! Use sempre escolha dupla (manhã ou tarde):',
-      text: 'Nossa loja parceira em [Cidade] fica na [Endereço] e você pode ir com sua família testar a moto sem compromisso!\nVocê prefere ir [Dia] pela manhã (8h–12h) ou à tarde (14h–17h30)?'
+      text: 'Nossa loja em [Cidade] fica na [Endereço] — pode vir testar sem compromisso!\nVocê prefere ir [Dia] de manhã (8h–12h) ou à tarde (14h–17h30)?'
     },
     {
       id: 'sc-loja-confirmacao',
@@ -687,39 +687,39 @@ window.MUNDIAL_DATA = {
       title: 'Confirmação de Visita + Lembrete',
       badge: 'Anti No-Show',
       note: 'Registre data e turno na aba Agendamentos do CRM e avise no grupo!',
-      text: 'Combinado, [Nome]! Deixei seu atendimento reservado para [Dia] no turno da [Turno]. Sua [Modelo] já vai estar separada para o seu test-drive e no dia pela manhã nosso sistema te manda um lembrete automático, fechado?'
+      text: 'Combinado, [Nome]! Sua [Modelo] já está reservada para [Dia] à [Turno] para test-drive.\nNo dia pela manhã mandamos um lembrete automático, fechado?'
     },
     {
       id: 'sc-followup-24h',
       stage: 'Follow-up',
-      title: 'Follow-up +24 Horas (Resgate de Dúvidas)',
+      title: 'Follow-up +24 Horas (Resgate)',
       badge: 'D+1',
-      note: 'Enviar no dia seguinte para leads que visualizaram o catálogo e não responderam:',
-      text: 'Oi, [Nome], tudo bem? Conseguiu dar uma olhada no catálogo e no áudio que te enviei ontem sobre as scooters de [Cidade]?\nFicou alguma dúvida sobre pagamento ou entrega que eu possa te ajudar?'
+      note: 'Enviar no dia seguinte para leads que visualizaram o catálogo:',
+      text: 'Oi, [Nome]! Conseguiu ver o catálogo e o áudio das scooters de [Cidade]?\nFicou alguma dúvida sobre pagamento ou entrega?'
     },
     {
       id: 'sc-followup-48h',
       stage: 'Follow-up',
-      title: 'Follow-up +48 Horas (Gatilho de Escassez)',
+      title: 'Follow-up +48 Horas (Escassez)',
       badge: 'D+2',
       note: 'Ativa urgência com estoque enxuto a pronta entrega:',
-      text: 'Olá, [Nome]! Passando só para avisar que restaram poucas unidades a pronta entrega na nossa loja de [Cidade] essa semana.\nAinda tem interesse em garantir a sua sem CNH e sem emplacamento?'
+      text: 'Olá, [Nome]! Restaram poucas unidades a pronta entrega em [Cidade] essa semana. ⚡\nAinda quer garantir a sua sem CNH e sem emplacamento?'
     },
     {
       id: 'sc-followup-pos',
       stage: 'Follow-up',
-      title: 'Follow-up Pós-Visita / Cotação Estagnada',
+      title: 'Follow-up Pós-Visita / Estagnado',
       badge: 'Resgate',
       note: 'Ideal para quem simulou parcela ou visitou e disse que ia pensar:',
-      text: 'Oi, [Nome], tudo bem? Lembrei de você hoje porque ainda tenho uma unidade da [Modelo] reservada aqui em [Cidade].\nVamos fechar sua entrega essa semana para você já começar a economizar?'
+      text: 'Oi, [Nome]! Ainda estou segurando uma unidade da [Modelo] aqui em [Cidade].\nVamos agendar sua entrega essa semana?'
     },
     {
       id: 'sc-nf-dados',
       stage: 'Pós-Venda / NF',
-      title: 'Coleta de Dados para Emissão de Nota Fiscal',
+      title: 'Coleta de Dados para Nota Fiscal',
       badge: 'NF por E-mail',
-      note: 'A nota fiscal é enviada diretamente no e-mail do cliente após o envio destes dados:',
-      text: 'Para emitirmos sua Nota Fiscal (enviada no seu e-mail), me confirma por gentileza:\n• Nome completo:\n• CPF:\n• RG:\n• Endereço completo com CEP:'
+      note: 'A nota fiscal é enviada diretamente no e-mail do cliente:',
+      text: 'Para emitirmos sua Nota Fiscal (vai no seu e-mail), me manda Nome completo, CPF e RG?\nConfirma também o endereço completo com CEP, por favor!'
     }
   ],
 
@@ -1381,7 +1381,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Acesse o Instagram da loja, copie o link do vídeo curto explicando que autopropelidos não precisam de CNH nem emplacamento e envie logo após este texto.',
       checkboxLabel: 'Li a instrução e já separei o vídeo curto do Instagram sobre CNH/emplacamento',
       shortcut: null,
-      message: 'Oi, [Nome]! Pode ficar tranquilo(a): NÃO precisa de CNH, NÃO precisa emplacar e NÃO paga IPVA! ⚡\nNossas scooters seguem a regulamentação de autopropelidos (até 1000W e 32 km/h) — é zero burocracia, recebeu já sai pilotando!\nVou te mandar um vídeo rapidinho aqui do nosso Instagram explicando. Você pretende usar mais para o trabalho ou dia a dia?'
+      message: 'NÃO precisa de CNH, placa nem IPVA, [Nome] — é autopropelido até 1000W e 32 km/h! ⚡\nMandei um vídeo rápido explicando; você quer mais para trabalho ou dia a dia?'
     },
     {
       id: 'ds-carga',
@@ -1390,7 +1390,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Vá no Instagram da loja, pegue o link do Reels mostrando o carregamento na tomada comum de casa e envie junto com a mensagem. Nunca diga apenas seco "demora 8 horas" — conecte à rotina noturna!',
       checkboxLabel: 'Li a instrução e já separei o link do Reels carregando na tomada comum',
       shortcut: null,
-      message: 'É super prático, [Nome]! Ela acompanha carregador bivolt (110V/220V) e carrega na tomada comum de casa, igual celular — uma carga completa custa menos de R$ 1,50 na conta de luz! 🔌\nO pessoal costuma deixar carregando à noite enquanto dorme (ou no trabalho) e pela manhã já está 100% pronta, zerando seu gasto com gasolina.\nOlha esse vídeo rápido mostrando como funciona! Quantos km você roda por dia mais ou menos?'
+      message: 'Carrega na tomada comum bivolt à noite dormindo e custa menos de R$ 1,50 a carga! 🔌\nVeja esse vídeo rápido mostrando — quantos km você roda por dia?'
     },
     {
       id: 'ds-entrega',
@@ -1399,7 +1399,7 @@ window.MUNDIAL_DATA = {
       instruction: 'ANTES de responder, clique no atalho abaixo para conferir na aba "Consulta de Entrega" se a cidade do cliente tem Entrega Grátis (COD), Loja Parceira ou Envio por Barco/Transportadora (pagamento antecipado).',
       checkboxLabel: 'Consultei a cidade do cliente na aba Consulta de Entrega e confirmei a regra de frete/loja',
       shortcut: { view: 'delivery', label: '📍 Abrir Consulta de Entrega' },
-      message: 'Temos operação estruturada aqui na sua região, [Nome]! Em [Cidade] você pode receber a scooter montadinha direto na sua casa (e nas áreas de entrega direta você só paga no ato da entrega!) ou agendar para conhecer nossa loja parceira ([Endereço]).\nQual seu bairro exato para eu confirmar a melhor opção e o prazo para você?'
+      message: 'Em [Cidade] entregamos montada na sua casa (paga na entrega nas áreas diretas) ou na loja parceira ([Endereço])!\nQual seu bairro exato para eu confirmar o prazo para você?'
     },
     {
       id: 'ds-caro',
@@ -1408,7 +1408,7 @@ window.MUNDIAL_DATA = {
       instruction: 'NÃO dê desconto de cara! Primeiro acesse o Instagram, separe o link de um vídeo de cliente recebendo a scooter na casa dele (prova social) e puxe o foco para a economia mensal vs. parcela. (Se fechar à vista depois, limite máximo autorizado: R$ 100).',
       checkboxLabel: 'Entendi que NÃO devo dar desconto de cara e já separei o vídeo de entrega/cliente no Instagram',
       shortcut: { view: 'sim', label: '🧮 Abrir Simulação com Entrada' },
-      message: 'Super entendo, [Nome]! Olha só essa conta rápida: quanto você gasta por mês hoje com gasolina, manutenção ou Uber? Essa economia sozinha já paga a parcela da [Modelo] (sem IPVA, sem óleo e menos de R$ 1,50 por carga)! ⚡\nDá uma olhada nesse vídeo de um cliente nosso recebendo a dele. Se quiser, simulo com uma entrada no PIX para a parcela ficar ainda mais leve — quer ver quanto fica?'
+      message: 'O que você gasta hoje de gasolina ou Uber já paga a parcela da [Modelo], [Nome]! ⚡\nOlha esse vídeo de entrega — quer que eu simule com uma entrada para aliviar a parcela?'
     },
     {
       id: 'ds-subida-garantia',
@@ -1417,7 +1417,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Pegue no Instagram um vídeo real da scooter andando na rua (mostrando agilidade/garupa) para enviar logo após o texto. Deixe clara a garantia oficial: 90 dias para motor, módulo e bateria.',
       checkboxLabel: 'Li a instrução e já separei o vídeo real da scooter rodando na rua no Instagram',
       shortcut: null,
-      message: 'Ótima pergunta, [Nome]! Ela suporta até 140–150 kg tranquilo com garupa, faz em média 40 km por carga e tem motor elétrico com torque imediato — para subidas urbanas normais da cidade responde super bem!\nAlém disso, você tem 90 dias de garantia de fábrica para motor, módulo e bateria, mais assistência técnica e todas as peças de reposição aqui na região. Dá uma olhada nesse vídeo dela rodando na rua! Qual cor você curtiu mais?'
+      message: 'Aguenta 140–150 kg, faz ~40 km, sobe ladeiras urbanas super bem e tem 90 dias de garantia (motor/módulo/bateria)!\nVeja esse vídeo dela rodando na rua — qual cor você curtiu mais?'
     },
     {
       id: 'ds-chuva',
@@ -1426,7 +1426,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Atenção à regra oficial do Dant: NUNCA diga "100% à prova d’água"! Diga sempre "RESISTENTE à água" usando a analogia do celular, deixando claro que não pode atravessar alagamento ou ficar submersa.',
       checkboxLabel: 'Confirmo que vou usar o termo "resistente à água" e orientar sobre não passar em alagamentos',
       shortcut: null,
-      message: 'Ela é resistente à água, [Nome]! Pegar uma chuva normal no caminho e depois guardar na sombra não dá problema nenhum — funciona igual a um celular na chuva.\nO único cuidado é não atravessar alagamento fundo nem deixar submersa na água (e na lavagem evitar jato forte direto nas partes elétricas). Ficou alguma outra dúvida técnica ou já podemos ver a entrega em [Cidade]?'
+      message: 'É resistente à água (pega chuva normal igual celular), só não passar em alagamento ou deixar submersa!\nFicou alguma dúvida ou já vemos a entrega em [Cidade]?'
     },
     {
       id: 'ds-boleto',
@@ -1435,7 +1435,7 @@ window.MUNDIAL_DATA = {
       instruction: 'NÃO perca tempo tentando aprovar boleto (aprovação é de apenas 5% e trava a equipe). Informe com clareza que aceitamos apenas PIX/dinheiro ou cartão de crédito em até 12x. Se não tiver cartão nem PIX, desqualifique rápido no CRM.',
       checkboxLabel: 'Li a instrução: nunca oferecer boleto/carnê e filtrar rápido se o lead não tiver cartão ou PIX',
       shortcut: null,
-      message: 'Para manter esses preços diretos de importação, [Nome], trabalhamos apenas com pagamento à vista (PIX/dinheiro) ou parcelado em até 12x no cartão de crédito (você pode dar uma entrada no PIX ou até dividir em 2 cartões!).\nNão trabalhamos com boleto nem financiamento. Você teria cartão de crédito ou prefere simular à vista?'
+      message: 'Não fazemos boleto nem financiamento — só à vista (PIX) ou até 12x no cartão (pode dividir em 2 cartões).\nVocê prefere simular no cartão ou à vista, [Nome]?'
     },
     {
       id: 'ds-cartao-vira',
@@ -1444,7 +1444,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Ofereça dividir entre 2 cartões ou dar entrada no PIX + restante no cartão. Se realmente só puder na data X, mova o card para "Negociação em Aberto" e agende follow-up para 1 dia antes da virada!',
       checkboxLabel: 'Separei a opção de dividir cartões/entrada e vou agendar o lembrete no CRM se ficar para depois',
       shortcut: { view: 'sim', label: '🧮 Simular com Entrada' },
-      message: 'Super tranquilo, [Nome]! Muitos clientes fazem assim para já garantir a cor a pronta entrega hoje: passam uma parte em um cartão e o restante em outro (ou uma pequena entrada no PIX + cartão).\nSe preferir aguardar a virada, posso deixar pré-reservado para você aqui em [Cidade] — quer tentar dividir hoje ou prefere que eu anote para o dia da virada?'
+      message: 'Você pode dividir em 2 cartões ou dar entrada no PIX + cartão para garantir sua cor hoje!\nQuer tentar dividir agora ou prefere que eu pré-reserve para o dia da virada?'
     },
     {
       id: 'ds-litio-3000w',
@@ -1453,7 +1453,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Explique as duas escolhas como VANTAGENS para o cliente: 1) Chumbo/Grafeno mantém o preço acessível (só uma bateria de lítio custaria o preço da moto inteira); 2) Até 1000W isenta de CNH, placa e IPVA!',
       checkboxLabel: 'Entendi a justificativa técnica (Chumbo/Grafeno + limite legal 1000W) para responder com autoridade',
       shortcut: null,
-      message: 'Excelente dúvida, [Nome]! Trabalhamos com bateria de chumbo/grafeno (~40 km de autonomia) e motores até 1000W por dois grandes motivos a seu favor:\n1) Só uma bateria de lítio custaria o valor de uma scooter inteira;\n2) Acima de 1000W a lei já obriga CNH, emplacamento e IPVA!\nNosso foco é te dar máxima economia e zero burocracia. Quer ver as cores disponíveis da [Modelo] em [Cidade]?'
+      message: 'Usamos chumbo/grafeno (~40 km, preço acessível) e até 1000W justamente para não exigir CNH nem emplacamento!\nQuer ver as cores disponíveis da [Modelo] em [Cidade]?'
     }
   ],
 
@@ -1468,7 +1468,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Antes de mandar, confira no CRM se o cliente visualizou a simulação ou o catálogo enviado. Mantenha o tom leve e sem pressão.',
       checkboxLabel: 'Conferi no chat se o cliente visualizou o catálogo/simulação de hoje',
       shortcut: null,
-      message: 'Oi, [Nome], tudo bem? Passando rapidinho só para confirmar se você conseguiu ver o catálogo e a simulação da [Modelo] que te mandei agora há pouco! Ficou alguma dúvida que eu possa te ajudar?'
+      message: 'Oi, [Nome]! Conseguiu ver o catálogo e a simulação da [Modelo] que te enviei agora há pouco?\nFicou alguma dúvida que eu possa te ajudar?'
     },
     {
       day: 'Dia 2',
@@ -1477,7 +1477,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Acesse o Instagram da loja, copie o link de um VÍDEO do modelo em movimento/detalhes e prepare para enviar logo após este texto para reacender o desejo sem parecer cobrança.',
       checkboxLabel: 'Já peguei no Instagram o link do vídeo do modelo em movimento/detalhes',
       shortcut: null,
-      message: 'Olá, [Nome]! Tudo certo por aí? Lembrei de você e separei esse vídeo rapidinho mostrando os detalhes da [Modelo] na prática (farol de LED, painel digital e o espaço do baú/cesta). ⚡\nDá uma olhadinha — qual cor chamou mais sua atenção?'
+      message: 'Olá, [Nome]! Separei esse vídeo rápido da [Modelo] na prática (LED, painel digital e baú). ⚡\nDá uma olhadinha — qual cor você curtiu mais?'
     },
     {
       day: 'Dia 3',
@@ -1486,7 +1486,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Separe no Instagram o print ou link de um VÍDEO DE ENTREGA ou DEPOIMENTO DE CLIENTE da região para gerar prova social e quebrar medo de compra online.',
       checkboxLabel: 'Já separei o vídeo de entrega ou depoimento de cliente no Instagram',
       shortcut: null,
-      message: 'Oi, [Nome]! Olha que legal essa entrega que acabamos de fazer aqui na região — cada vez mais gente trocando o estresse do ônibus e o gasto com gasolina pela praticidade da elétrica! 🛵\nLembrando que em [Cidade] temos operação local e suporte completo. O que você achou?'
+      message: 'Oi, [Nome]! Olha essa entrega que acabamos de fazer aqui na região — pessoal economizando muito! 🛵\nEm [Cidade] temos operação local; o que você achou?'
     },
     {
       day: 'Dia 4',
@@ -1495,7 +1495,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Revise a SIMULAÇÃO feita anteriormente (valor da entrada e parcela no cartão). Se precisar montar uma parcela menor com entrada, abra a aba Simulação antes de enviar.',
       checkboxLabel: 'Revisei a simulação anterior (entrada e parcela) antes de enviar',
       shortcut: { view: 'sim', label: '🧮 Revisar na Simulação' },
-      message: 'Oi, [Nome], tudo bem? Fiquei pensando no seu atendimento: muita gente acaba adiando achando que vai pesar no orçamento, mas quando coloca na ponta do lápis o que gasta por mês com gasolina ou Uber, a economia já paga a parcela da [Modelo] ([Valor] ou em até 12x no cartão)! 💡\nQuer que eu simule com uma entrada personalizada para ficar dentro do seu orçamento?'
+      message: 'Oi, [Nome]! Só a economia de gasolina ou Uber por mês já paga a parcela da [Modelo] ([Valor] ou 12x)! 💡\nQuer que eu simule com uma entrada para caber no seu bolso?'
     },
     {
       day: 'Dia 5',
@@ -1504,7 +1504,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Acesse o Instagram e pegue um VÍDEO CURTO DE BENEFÍCIO PRÁTICO (carregamento na tomada comum por menos de R$ 1,50 ou explicando zero CNH/IPVA) para enviar junto.',
       checkboxLabel: 'Já peguei no Instagram o vídeo curto de benefício prático (tomada comum ou zero CNH)',
       shortcut: null,
-      message: 'Olá, [Nome]! Separei esse vídeo curtinho de 30 segundos mostrando como é simples carregar na tomada comum de casa (menos de R$ 1,50 a carga e zero CNH/IPVA). 🔌\nVocê prefere receber montadinha em casa ou conhecer nossa loja parceira em [Cidade]?'
+      message: 'Olá, [Nome]! Olha esse vídeo de 30s carregando na tomada comum (menos de R$ 1,50 e zero CNH)! 🔌\nPrefere receber montada em casa ou conhecer a loja em [Cidade]?'
     },
     {
       day: 'Dia 6',
@@ -1513,7 +1513,7 @@ window.MUNDIAL_DATA = {
       instruction: 'Cheque a disponibilidade de cor/modelo e a agenda de entrega para a cidade do cliente na aba "Consulta de Entrega" antes de acionar a urgência verdadeira.',
       checkboxLabel: 'Verifiquei disponibilidade e regra de entrega da cidade na aba Consulta de Entrega',
       shortcut: { view: 'delivery', label: '📍 Checar Consulta de Entrega' },
-      message: 'Oi, [Nome]! Passando só para te avisar que estamos com poucas unidades da [Modelo] a pronta entrega para a rota de [Cidade] essa semana. ⚡\nAinda tem interesse em reservar a sua para garantirmos sua cor preferida?'
+      message: 'Oi, [Nome]! Restam poucas unidades da [Modelo] a pronta entrega para a rota de [Cidade] essa semana. ⚡\nAinda tem interesse em reservar sua cor preferida?'
     },
     {
       day: 'Dia 7',
@@ -1522,61 +1522,61 @@ window.MUNDIAL_DATA = {
       instruction: 'AÇÃO FINAL NO CRM: Se o cliente não responder após esta mensagem, marque o card no CRM como "Follow-up finalizado / Perdido" para manter seu funil limpo e organizado.',
       checkboxLabel: 'Entendi: vou marcar no CRM como "Follow-up finalizado" se não houver retorno',
       shortcut: null,
-      message: 'Oi, [Nome], tudo bem? Não quero te incomodar de forma alguma! Como não tivemos retorno nos últimos dias, vou encerrar seu atendimento por aqui para não ficar mandando mensagens.\nMas saiba que quando decidir economizar com sua scooter elétrica em [Cidade], é só me dar um oi aqui que te atendo com o maior prazer! Um abraço ⚡'
+      message: 'Oi, [Nome]! Não quero te incomodar, então vou encerrar seu atendimento por aqui hoje.\nQuando decidir economizar com sua elétrica em [Cidade], é só me chamar! ⚡'
     }
   ],
 
   // =========================================================
-  // MONTADOR DE RESPOSTAS MULTI-DÚVIDAS (BLOCOS COMBINÁVEIS)
+  // MONTADOR DE RESPOSTAS MULTI-DÚVIDAS (BLOCOS COMBINÁVEIS — MÁX 2 LINHAS)
   // =========================================================
   responseBuilderTopics: [
     {
       id: 'rb-cnh',
       label: 'CNH / IPVA / Emplacamento',
       mediaInstruction: 'Anexe o vídeo curto do Instagram explicando a regra de autopropelidos (sem CNH/placa).',
-      snippet: '• Zero burocracia: NÃO precisa de CNH, NÃO precisa emplacar e NÃO paga IPVA (regulamentada como autopropelido até 1000W e 32 km/h).'
+      snippet: 'não precisa de CNH, placa nem IPVA (até 1000W / 32 km/h)'
     },
     {
       id: 'rb-autonomia',
       label: 'Autonomia (40 km)',
       mediaInstruction: 'Se o cliente rodar todo dia, pergunte quantos km faz no trajeto diário.',
-      snippet: '• Autonomia: faz em média 40 km por carga com bateria de chumbo/grafeno — ideal para o trajeto urbano diário.'
+      snippet: 'faz ~40 km por carga (bateria chumbo/grafeno)'
     },
     {
       id: 'rb-carga',
       label: 'Tempo de Carga & Conta de Luz',
       mediaInstruction: 'Pegue no Instagram o Reels mostrando o carregamento na tomada comum de casa.',
-      snippet: '• Carregamento: tomada comum de casa (bivolt 110V/220V), igual celular! Custa menos de R$ 1,50 por carga — você coloca à noite dormindo e acorda 100% pronta.'
+      snippet: 'carrega na tomada comum bivolt (< R$ 1,50/carga)'
     },
     {
       id: 'rb-garantia',
       label: 'Garantia (90 dias) & Peças',
       mediaInstruction: 'Reforce que retrovisor/carenagem não entram por queda, mas temos todas as peças.',
-      snippet: '• Garantia: 90 dias de fábrica para motor, módulo e bateria, com assistência técnica especializada e todas as peças de reposição aqui na região.'
+      snippet: 'tem 90 dias de garantia (motor/módulo/bateria) e peças locais'
     },
     {
       id: 'rb-parcelamento',
-      label: 'Parcelamento / Formas de Pagamento',
+      label: 'Parcelamento / Pagamento',
       mediaInstruction: 'Se ele pedir parcela, LEMBRE-SE: pare de digitar e LIGUE para fechar! (Nunca oferecer boleto).',
-      snippet: '• Pagamento: à vista (PIX/dinheiro) ou em até 12x no cartão de crédito (com ou sem entrada — podendo até dividir em 2 cartões!).'
+      snippet: 'paga à vista (PIX) ou em até 12x no cartão (com ou sem entrada)'
     },
     {
       id: 'rb-chuva',
       label: 'Chuva & Lavagem',
       mediaInstruction: 'Use sempre "resistente à água" (nunca "à prova d’água").',
-      snippet: '• Chuva: ela é resistente à água (pega chuva normal tranquilo, igual celular — só não passar em alagamento fundo ou deixar submersa).'
+      snippet: 'é resistente à água (só evitar alagamentos/submersão)'
     },
     {
       id: 'rb-ladeira',
       label: 'Ladeira & Peso (140–150 kg)',
       mediaInstruction: 'Envie vídeo real do Instagram mostrando a scooter andando na rua.',
-      snippet: '• Força e Peso: suporta 140 a 150 kg tranquilo com garupa e responde muito bem em subidas urbanas normais pelo torque elétrico imediato.'
+      snippet: 'suporta 140–150 kg e sobe ladeiras urbanas super bem'
     },
     {
       id: 'rb-entrega',
       label: 'Entrega / Loja Física',
       mediaInstruction: 'Confira a cidade na aba "Consulta de Entrega" antes de enviar!',
-      snippet: '• Entrega / Loja: temos operação local em [Cidade] com entrega montada em casa (pagamento na entrega nas regiões diretas) ou retirada na loja parceira!'
+      snippet: 'tem entrega montada ou loja parceira em [Cidade]'
     }
   ]
 };
