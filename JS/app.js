@@ -12,18 +12,20 @@
   'use strict';
 
   const DATA = window.MUNDIAL_DATA;
-  const STORAGE_KEY = 'mundial_portal_vendedor_v2';
+  const USERS_DB_KEY = 'mundial_portal_users_v3';
+  const ACTIVE_EMAIL_KEY = 'mundial_portal_active_email_v3';
 
   // =========================================================
-  // STATE & PERSISTENCE
+  // MULTI-USER PASSWORDLESS STATE & PERSISTENCE (BY EMAIL)
   // =========================================================
   const defaultState = {
-    triaged: null, // null | 'beginner' | 'experienced'
+    role: null, // 'onboarding' (Recém-chegado) | 'veteran' (Consultor da Casa)
     onboardingDone: false,
     onboardingStep: 0,
     onboardingCompletedSteps: [],
     onboardingCompletedAt: null,
     sellerName: '',
+    sellerEmail: '',
     completedModules: [],
     checkedItems: {},
     roleplayBest: {},
@@ -33,23 +35,79 @@
     examDate: null
   };
 
+  function getUsersDB() {
+    try {
+      return JSON.parse(localStorage.getItem(USERS_DB_KEY) || '{}') || {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveUsersDB(db) {
+    try {
+      localStorage.setItem(USERS_DB_KEY, JSON.stringify(db));
+    } catch { /* ignore */ }
+  }
+
+  function getActiveEmail() {
+    try {
+      return (localStorage.getItem(ACTIVE_EMAIL_KEY) || '').trim().toLowerCase();
+    } catch {
+      return '';
+    }
+  }
+
+  function setActiveEmail(email) {
+    try {
+      if (email) localStorage.setItem(ACTIVE_EMAIL_KEY, email.trim().toLowerCase());
+      else localStorage.removeItem(ACTIVE_EMAIL_KEY);
+    } catch { /* ignore */ }
+  }
+
   let state = loadState();
 
   function loadState() {
-    try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return { ...defaultState };
-      return { ...defaultState, ...JSON.parse(raw) };
-    } catch {
-      return { ...defaultState };
+    const active = getActiveEmail();
+    const db = getUsersDB();
+    if (active && db[active]) {
+      return { ...defaultState, ...db[active] };
+    }
+    return { ...defaultState };
+  }
+
+  function isTrainingLocked() {
+    return !!state.sellerEmail && state.role === 'onboarding' && !state.onboardingDone;
+  }
+
+  function updateLockUI() {
+    const locked = isTrainingLocked();
+    const salesViews = new Set(['scripts', 'sim', 'delivery', 'qa']);
+
+    document.querySelectorAll('.nav-btn, .mb-nav-btn').forEach((btn) => {
+      const v = btn.dataset.view;
+      btn.classList.toggle('nav-locked', locked && salesViews.has(v));
+    });
+
+    const skipBtn = document.getElementById('finish-onboarding-btn');
+    if (skipBtn) {
+      skipBtn.style.display = locked ? 'none' : 'inline-flex';
+    }
+
+    const qSearch = document.getElementById('quick-search-btn');
+    if (qSearch) {
+      qSearch.style.opacity = locked ? '0.45' : '1';
     }
   }
 
   function saveState() {
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch { /* ignore */ }
+    if (state.sellerEmail) {
+      const key = state.sellerEmail.trim().toLowerCase();
+      const db = getUsersDB();
+      db[key] = { ...state, sellerEmail: key };
+      saveUsersDB(db);
+    }
     updateProgressUI();
+    updateLockUI();
   }
 
   function calcXP() {
@@ -71,7 +129,7 @@
     if (xp >= 1200) return 'Closer Alta Perf.';
     if (xp >= 650) return 'Consultor Mundial';
     if (xp >= 150) return 'Operador CRM';
-    return 'Recruta';
+    return 'Recém-chegado';
   }
 
   function updateProgressUI() {
@@ -85,13 +143,21 @@
     const barEl = document.getElementById('xp-bar-fill');
     const modTxt = document.getElementById('modules-done-text');
     const certTxt = document.getElementById('cert-status-text');
+    const sidebarNameIn = document.getElementById('seller-name-input');
+    const emailDisplay = document.getElementById('seller-email-display');
 
     if (levelEl) levelEl.textContent = getSellerLevel(xp);
     if (xpEl) xpEl.textContent = `${xp} XP`;
     if (barEl) barEl.style.width = `${pct}%`;
+    if (sidebarNameIn && document.activeElement !== sidebarNameIn) {
+      sidebarNameIn.value = state.sellerName || '';
+    }
+    if (emailDisplay) {
+      emailDisplay.textContent = state.sellerEmail ? `✉ ${state.sellerEmail}` : '';
+    }
     if (modTxt) {
       modTxt.textContent = state.onboardingDone
-        ? '✅ Trilha Concluída!'
+        ? '✅ Formação Concluída!'
         : `Passo ${stepDone}/${totalSteps} concluído`;
     }
     if (certTxt) {
@@ -190,12 +256,19 @@
     onboarding: 'Treinamento Inicial (Onboarding) & Certificação'
   };
 
-  function switchView(viewId) {
+  function switchView(viewId, force = false) {
+    if (!force && isTrainingLocked() && viewId !== 'onboarding') {
+      showToast('🔒 Conclua os 6 passos da Jornada de Formação para liberar o Painel de Vendas!');
+      viewId = 'onboarding';
+    }
+
     document.querySelectorAll('.view-panel').forEach((p) => p.classList.remove('active'));
     document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+    document.querySelectorAll('.mb-nav-btn').forEach((b) => b.classList.remove('active'));
 
     document.getElementById(`view-${viewId}`)?.classList.add('active');
     document.querySelector(`.nav-btn[data-view="${viewId}"]`)?.classList.add('active');
+    document.querySelector(`.mb-nav-btn[data-view="${viewId}"]`)?.classList.add('active');
 
     const titleEl = document.getElementById('topbar-title');
     if (titleEl) titleEl.textContent = VIEW_TITLES[viewId] || 'Portal do Vendedor';
@@ -213,76 +286,177 @@
 
   function initTriageAndNav() {
     const overlay = document.getElementById('triage-overlay');
-    const triageNameIn = document.getElementById('triage-name-input');
-    const triageErr = document.getElementById('triage-name-error');
+    const signupForm = document.getElementById('auth-signup-form');
+    const loginForm = document.getElementById('auth-login-form');
+    const signupName = document.getElementById('signup-name');
+    const signupEmail = document.getElementById('signup-email');
+    const signupErr = document.getElementById('signup-error');
+    const loginEmail = document.getElementById('login-email');
+    const loginErr = document.getElementById('login-error');
     const sidebarNameIn = document.getElementById('seller-name-input');
 
-    const syncName = (val) => {
-      state.sellerName = (val || '').trim();
-      if (triageNameIn && triageNameIn.value !== state.sellerName) triageNameIn.value = state.sellerName;
-      if (sidebarNameIn && sidebarNameIn.value !== state.sellerName) sidebarNameIn.value = state.sellerName;
-      if (triageErr && state.sellerName) triageErr.style.display = 'none';
-      saveState();
-      if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
-    };
-
-    if (triageNameIn) {
-      triageNameIn.value = state.sellerName || '';
-      triageNameIn.addEventListener('input', () => {
-        if (triageNameIn.value.trim() && triageErr) triageErr.style.display = 'none';
+    const switchAuthTab = (tab) => {
+      document.querySelectorAll('#auth-tabs .auth-tab').forEach((b) => {
+        b.classList.toggle('active', b.dataset.authtab === tab);
       });
-    }
-
-    const openTriage = () => {
-      if (triageNameIn) triageNameIn.value = state.sellerName || '';
-      if (triageErr) triageErr.style.display = 'none';
-      overlay?.classList.add('open');
-      setTimeout(() => triageNameIn?.focus(), 80);
+      if (signupForm) signupForm.style.display = tab === 'signup' ? 'block' : 'none';
+      if (loginForm) loginForm.style.display = tab === 'login' ? 'block' : 'none';
+      if (signupErr) signupErr.style.display = 'none';
+      if (loginErr) loginErr.style.display = 'none';
     };
-    const closeTriage = () => overlay?.classList.remove('open');
 
-    document.getElementById('triage-beginner-btn')?.addEventListener('click', () => {
-      const enteredName = (triageNameIn?.value || '').trim();
-      if (!enteredName) {
-        if (triageErr) triageErr.style.display = 'block';
-        triageNameIn?.focus();
+    document.querySelectorAll('#auth-tabs .auth-tab').forEach((btn) => {
+      btn.addEventListener('click', () => switchAuthTab(btn.dataset.authtab));
+    });
+
+    // Role radio visual toggle
+    document.querySelectorAll('input[name="seller-role"]').forEach((radio) => {
+      radio.addEventListener('change', () => {
+        document.getElementById('role-opt-new')?.classList.toggle('selected', radio.value === 'onboarding');
+        document.getElementById('role-opt-vet')?.classList.toggle('selected', radio.value === 'veteran');
+      });
+    });
+
+    const renderQuickAccounts = () => {
+      const db = getUsersDB();
+      const users = Object.values(db);
+      const box = document.getElementById('quick-accounts-box');
+      const list = document.getElementById('quick-accounts-list');
+      if (!box || !list) return;
+      if (!users.length) {
+        box.style.display = 'none';
         return;
       }
-      syncName(enteredName);
-      state.triaged = 'beginner';
+      box.style.display = 'block';
+      list.innerHTML = users
+        .map(
+          (u) => `
+          <button type="button" class="chip quick-login-chip" data-email="${escapeHtml(u.sellerEmail)}">
+            👤 ${escapeHtml(u.sellerName)} (${escapeHtml(u.sellerEmail)})
+          </button>
+        `
+        )
+        .join('');
+      list.querySelectorAll('.quick-login-chip').forEach((chip) => {
+        chip.addEventListener('click', () => loginByEmail(chip.dataset.email));
+      });
+    };
+
+    const enterPortalForUser = (userObj, welcomeMsg) => {
+      state = { ...defaultState, ...userObj };
+      setActiveEmail(state.sellerEmail);
       saveState();
-      closeTriage();
-      switchView('onboarding');
+      overlay?.classList.remove('open');
       if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
-      showToast(`Bem-vindo(a), ${enteredName}! Vamos iniciar seu passo a passo ⚡`);
+      if (isTrainingLocked()) {
+        switchView('onboarding', true);
+      } else {
+        switchView('scripts', true);
+      }
+      showToast(welcomeMsg);
+    };
+
+    const loginByEmail = (rawEmail) => {
+      const email = (rawEmail || '').trim().toLowerCase();
+      const db = getUsersDB();
+      if (!email || !email.includes('@')) {
+        if (loginErr) {
+          loginErr.textContent = '⚠️ Digite um e-mail válido.';
+          loginErr.style.display = 'block';
+        }
+        return;
+      }
+      if (!db[email]) {
+        if (loginErr) {
+          loginErr.textContent = '⚠️ E-mail não encontrado neste aparelho. Clique em "Novo Cadastro" para criar seu acesso!';
+          loginErr.style.display = 'block';
+        }
+        return;
+      }
+      const user = db[email];
+      const msg =
+        user.role === 'onboarding' && !user.onboardingDone
+          ? `Bem-vindo(a) de volta, ${user.sellerName}! Continue sua Jornada de Formação 🔒`
+          : `Bem-vindo(a) de volta, ${user.sellerName}! Boas vendas ⚡`;
+      enterPortalForUser(user, msg);
+    };
+
+    signupForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = (signupName?.value || '').trim();
+      const email = (signupEmail?.value || '').trim().toLowerCase();
+      const role = document.querySelector('input[name="seller-role"]:checked')?.value || 'onboarding';
+
+      if (name.length < 2) {
+        signupErr.textContent = '⚠️ Digite seu nome completo.';
+        signupErr.style.display = 'block';
+        signupName?.focus();
+        return;
+      }
+      if (!email || !email.includes('@') || !email.includes('.')) {
+        signupErr.textContent = '⚠️ Digite um e-mail válido (ex: seunome@gmail.com).';
+        signupErr.style.display = 'block';
+        signupEmail?.focus();
+        return;
+      }
+
+      const db = getUsersDB();
+      if (db[email]) {
+        signupErr.textContent = '⚠️ Esse e-mail já está cadastrado! Clique em "Já tenho cadastro" acima para entrar direto.';
+        signupErr.style.display = 'block';
+        return;
+      }
+
+      const newUser = {
+        ...defaultState,
+        sellerName: name,
+        sellerEmail: email,
+        role,
+        onboardingDone: role === 'veteran'
+      };
+      db[email] = newUser;
+      saveUsersDB(db);
+
+      const msg =
+        role === 'onboarding'
+          ? `Cadastro criado, ${name}! Conclua os 6 passos para liberar o Painel de Vendas 🚀`
+          : `Cadastro criado, ${name}! Painel de Vendas liberado ⚡`;
+      enterPortalForUser(newUser, msg);
     });
 
-    document.getElementById('triage-pro-btn')?.addEventListener('click', () => {
-      const enteredName = (triageNameIn?.value || '').trim();
-      if (enteredName) syncName(enteredName);
-      state.triaged = 'experienced';
-      saveState();
-      closeTriage();
-      switchView('scripts');
-      showToast(enteredName ? `Painel liberado, ${enteredName}! Boas vendas ⚡` : 'Painel de Vendas liberado! Boas vendas ⚡');
+    loginForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      loginByEmail(loginEmail?.value);
     });
+
+    const openAuth = () => {
+      renderQuickAccounts();
+      const hasUsers = Object.keys(getUsersDB()).length > 0;
+      switchAuthTab(hasUsers ? 'login' : 'signup');
+      overlay?.classList.add('open');
+    };
 
     document.getElementById('reopen-triage-btn')?.addEventListener('click', () => {
       closeMobileMenu();
-      openTriage();
+      setActiveEmail('');
+      state = { ...defaultState };
+      updateProgressUI();
+      updateLockUI();
+      openAuth();
     });
 
-    // Show triage automatically on first access
-    if (!state.triaged) {
-      openTriage();
-    } else if (state.triaged === 'beginner' && !state.onboardingDone) {
-      switchView('onboarding');
+    // Boot routing
+    if (!state.sellerEmail) {
+      openAuth();
+    } else if (isTrainingLocked()) {
+      switchView('onboarding', true);
     } else {
-      switchView('scripts');
+      switchView('scripts', true);
     }
+    updateLockUI();
 
-    // Sidebar nav
-    document.querySelectorAll('.nav-btn').forEach((btn) => {
+    // Desktop sidebar + Mobile bottom nav
+    document.querySelectorAll('.nav-btn, .mb-nav-btn').forEach((btn) => {
       btn.addEventListener('click', () => switchView(btn.dataset.view));
     });
 
@@ -293,6 +467,10 @@
     document.getElementById('sidebar-backdrop')?.addEventListener('click', closeMobileMenu);
 
     const openQuickQA = () => {
+      if (isTrainingLocked()) {
+        showToast('🔒 Conclua os 6 passos da Jornada de Formação para liberar o Tira-Dúvidas!');
+        return;
+      }
       switchView('qa');
       setTimeout(() => document.getElementById('chat-input')?.focus(), 100);
     };
@@ -309,7 +487,6 @@
       sidebarNameIn.value = state.sellerName || '';
       sidebarNameIn.addEventListener('input', (e) => {
         state.sellerName = e.target.value.trim();
-        if (triageNameIn) triageNameIn.value = state.sellerName;
         saveState();
         if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
       });
@@ -1277,6 +1454,14 @@
       const maxUnlockedIdx = Math.min(total - 1, doneCount);
 
       root.innerHTML = `
+        ${
+          isTrainingLocked()
+            ? `<div class="mandatory-lock-banner">
+                 <span style="font-size:1.25rem;">🔒</span>
+                 <div><strong>Jornada de Formação Obrigatória:</strong> Conclua os ${total} passos abaixo para liberar automaticamente o Painel de Vendas (Scripts, Simulação, Entrega e Tira-Dúvidas)!</div>
+               </div>`
+            : ''
+        }
         <div class="stepper-header">
           <div class="stepper-top-row">
             <div>

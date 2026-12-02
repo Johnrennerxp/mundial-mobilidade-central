@@ -11,7 +11,7 @@
 </head>
 <body>
   <!-- =====================================================
-       TELA DE ENTRADA INTELIGENTE (TRIAGEM CONDICIONAL)
+       TELA DE CADASTRO / LOGIN SEM SENHA (E-MAIL + NOME)
        ===================================================== -->
   <div class="triage-overlay" id="triage-overlay" role="dialog" aria-modal="true" aria-labelledby="triage-title">
     <div class="triage-card">
@@ -22,44 +22,100 @@
         </div>
       </div>
 
-      <h1 id="triage-title">É o seu primeiro acesso ou você está começando agora?</h1>
+      <h1 id="triage-title">Acesse o Portal do Vendedor</h1>
       <p class="triage-subtitle">
-        Informe seu nome abaixo para personalizarmos seu acompanhamento — o treinamento fica salvo e sempre acessível no menu lateral.
+        Acesso rápido sem senha: cadastre seu nome e e-mail uma única vez e nas próximas vezes entre só com seu e-mail.
       </p>
 
-      <div class="triage-name-box">
-        <label class="field-label" for="triage-name-input">Seu nome completo *</label>
-        <input
-          type="text"
-          id="triage-name-input"
-          class="input-field"
-          placeholder="Ex: João Victor / Brena Rayka"
-          autocomplete="name"
-        />
-        <div class="triage-name-error" id="triage-name-error" style="display:none;">
-          ⚠️ Digite seu nome acima para iniciarmos seu acompanhamento!
+      <!-- ABAS: PRIMEIRO ACESSO vs JÁ TENHO CADASTRO -->
+      <div class="auth-tabs" id="auth-tabs">
+        <button type="button" class="auth-tab active" data-authtab="signup">✨ Novo Cadastro</button>
+        <button type="button" class="auth-tab" data-authtab="login">🔑 Já tenho cadastro</button>
+      </div>
+
+      <!-- FORMULÁRIO 1: CADASTRO -->
+      <form id="auth-signup-form" class="auth-form">
+        <div class="triage-name-box">
+          <label class="field-label" for="signup-name">Seu nome completo *</label>
+          <input
+            type="text"
+            id="signup-name"
+            class="input-field"
+            placeholder="Ex: João Victor / Brena Rayka"
+            autocomplete="name"
+            required
+          />
         </div>
-      </div>
 
-      <div class="triage-options">
-        <button class="triage-btn triage-btn-beginner" id="triage-beginner-btn">
-          <div class="triage-btn-icon">🎓</div>
-          <div class="triage-btn-content">
-            <strong>Sim, sou iniciante</strong>
-            <span>Iniciar o <b>Acompanhamento Passo a Passo (6 Passos)</b> para aprender tudo e receber seu card de conclusão.</span>
+        <div class="triage-name-box">
+          <label class="field-label" for="signup-email">Seu e-mail (será seu login) *</label>
+          <input
+            type="email"
+            id="signup-email"
+            class="input-field"
+            placeholder="seunome@gmail.com"
+            autocomplete="email"
+            inputmode="email"
+            required
+          />
+        </div>
+
+        <div class="triage-name-box">
+          <label class="field-label">Qual é o seu momento na Mundial? *</label>
+          <div class="role-selector">
+            <label class="role-option selected" id="role-opt-new">
+              <input type="radio" name="seller-role" value="onboarding" checked />
+              <div class="role-icon">🚀</div>
+              <div>
+                <strong>Recém-chegado · Iniciar Jornada de Formação</strong>
+                <span>Treinamento guiado passo a passo obrigatório até a conclusão (libera o painel ao finalizar).</span>
+              </div>
+            </label>
+
+            <label class="role-option" id="role-opt-vet">
+              <input type="radio" name="seller-role" value="veteran" />
+              <div class="role-icon">⚡</div>
+              <div>
+                <strong>Consultor da Casa · Já opero no CRM</strong>
+                <span>Acesso direto ao Painel de Vendas (Scripts, Simulação, Entrega e Tira-Dúvidas).</span>
+              </div>
+            </label>
           </div>
-          <span class="triage-arrow">→</span>
+        </div>
+
+        <div class="triage-name-error" id="signup-error" style="display:none;margin-bottom:10px;"></div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:0.96rem;">
+          Criar Acesso e Entrar →
+        </button>
+      </form>
+
+      <!-- FORMULÁRIO 2: ENTRAR COM E-MAIL (SEM SENHA) -->
+      <form id="auth-login-form" class="auth-form" style="display:none;">
+        <div class="triage-name-box">
+          <label class="field-label" for="login-email">Digite seu e-mail cadastrado *</label>
+          <input
+            type="email"
+            id="login-email"
+            class="input-field"
+            placeholder="seunome@gmail.com"
+            autocomplete="email"
+            inputmode="email"
+            required
+          />
+        </div>
+
+        <div class="triage-name-error" id="login-error" style="display:none;margin-bottom:10px;"></div>
+
+        <button type="submit" class="btn btn-primary" style="width:100%;padding:14px;font-size:0.96rem;">
+          Entrar com meu E-mail →
         </button>
 
-        <button class="triage-btn triage-btn-pro" id="triage-pro-btn">
-          <div class="triage-btn-icon">⚡</div>
-          <div class="triage-btn-content">
-            <strong>Não, já conheço a operação</strong>
-            <span>Ir direto para o <b>Painel de Vendas</b>: Scripts com Trava, 7 Follow-ups, Simulação, Entrega e Tira-Dúvidas.</span>
-          </div>
-          <span class="triage-arrow">→</span>
-        </button>
-      </div>
+        <div id="quick-accounts-box" style="margin-top:16px;display:none;">
+          <div class="field-label" style="margin-bottom:8px;">Acesso rápido neste aparelho:</div>
+          <div id="quick-accounts-list" style="display:flex;flex-wrap:wrap;gap:8px;"></div>
+        </div>
+      </form>
     </div>
   </div>
 
@@ -85,9 +141,10 @@
           type="text"
           id="seller-name-input"
           class="seller-name-input"
-          placeholder="Seu nome (para certificado)"
+          placeholder="Seu nome"
           aria-label="Nome do vendedor"
         />
+        <div id="seller-email-display" style="font-size:0.72rem;color:var(--text-secondary);margin:-6px 0 8px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;"></div>
         <div class="xp-bar"><div class="xp-bar-fill" id="xp-bar-fill"></div></div>
         <div class="xp-caption">
           <span id="modules-done-text">Onboarding pendente</span>
@@ -133,7 +190,7 @@
           <strong>17h30 Brasília</strong>
         </div>
         <button class="btn btn-secondary btn-sm" id="reopen-triage-btn" style="width:100%;">
-          🔄 Reabrir Triagem Inicial
+          🚪 Sair / Trocar Vendedor
         </button>
       </div>
     </aside>
@@ -544,6 +601,30 @@
       </main>
     </div>
   </div>
+
+  <!-- BARRA DE NAVEGAÇÃO INFERIOR PARA MOBILE -->
+  <nav class="mobile-bottom-nav" id="mobile-bottom-nav" aria-label="Menu mobile">
+    <button class="mb-nav-btn active" data-view="scripts">
+      <span class="mb-icon">⚡</span>
+      <span>Scripts</span>
+    </button>
+    <button class="mb-nav-btn" data-view="sim">
+      <span class="mb-icon">🧮</span>
+      <span>Simular</span>
+    </button>
+    <button class="mb-nav-btn" data-view="delivery">
+      <span class="mb-icon">📍</span>
+      <span>Entrega</span>
+    </button>
+    <button class="mb-nav-btn" data-view="qa">
+      <span class="mb-icon">🤖</span>
+      <span>Dúvidas</span>
+    </button>
+    <button class="mb-nav-btn" data-view="onboarding">
+      <span class="mb-icon">🎓</span>
+      <span>Treino</span>
+    </button>
+  </nav>
 
   <div class="toast" id="toast">Copiado!</div>
 
