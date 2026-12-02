@@ -24,15 +24,29 @@
 
       <h1 id="triage-title">É o seu primeiro acesso ou você está começando agora?</h1>
       <p class="triage-subtitle">
-        Escolha seu perfil para ir direto ao que você precisa agora — o treinamento continua sempre disponível no menu lateral.
+        Informe seu nome abaixo para personalizarmos seu acompanhamento — o treinamento fica salvo e sempre acessível no menu lateral.
       </p>
+
+      <div class="triage-name-box">
+        <label class="field-label" for="triage-name-input">Seu nome completo *</label>
+        <input
+          type="text"
+          id="triage-name-input"
+          class="input-field"
+          placeholder="Ex: João Victor / Brena Rayka"
+          autocomplete="name"
+        />
+        <div class="triage-name-error" id="triage-name-error" style="display:none;">
+          ⚠️ Digite seu nome acima para iniciarmos seu acompanhamento!
+        </div>
+      </div>
 
       <div class="triage-options">
         <button class="triage-btn triage-btn-beginner" id="triage-beginner-btn">
           <div class="triage-btn-icon">🎓</div>
           <div class="triage-btn-content">
             <strong>Sim, sou iniciante</strong>
-            <span>Abrir o <b>Treinamento Inicial (Onboarding)</b>: como vendemos, argumentos de ouro e regras do jogo.</span>
+            <span>Iniciar o <b>Acompanhamento Passo a Passo (6 Passos)</b> para aprender tudo e receber seu card de conclusão.</span>
           </div>
           <span class="triage-arrow">→</span>
         </button>
@@ -489,114 +503,9 @@
             <button class="subtab-btn" data-onbtab="practice">🏆 Simulador, Flashcards &amp; Prova</button>
           </div>
 
-          <!-- ONBOARDING RÁPIDO (3 BLOCOS ESSENCIAIS) -->
+          <!-- ONBOARDING GUIADO PASSO A PASSO + CARD DE PARABÉNS -->
           <div id="onbtab-quickstart">
-            <!-- BLOCO 1: COMO VENDEMOS -->
-            <div class="card" style="margin-bottom:20px;">
-              <div class="card-title">1️⃣ Como Vendemos (O Fluxo da Venda em 5 Passos)</div>
-              <div class="flow-steps-row">
-                <div class="flow-step">
-                  <span class="flow-num">01</span>
-                  <strong>Lead do Tráfego Pago</strong>
-                  <p>Chega via Meta Ads direto na fila do CRM WhatsApp.</p>
-                </div>
-                <div class="flow-step">
-                  <span class="flow-num">02</span>
-                  <strong>Assumir &amp; Filtrar Loja</strong>
-                  <p>Clique em <b>Assumir</b> (trava sua comissão) e selecione a Loja/Cidade no Card.</p>
-                </div>
-                <div class="flow-step">
-                  <span class="flow-num">03</span>
-                  <strong>Qualificar &amp; Catálogo</strong>
-                  <p>Dispare Catálogo + Áudio 1 min (1 clique) e descubra o uso (trabalho/dia a dia).</p>
-                </div>
-                <div class="flow-step">
-                  <span class="flow-num">04</span>
-                  <strong>Simular &amp; Ligar</strong>
-                  <p>Perguntou parcela, entrada ou entrega? <b>PARE DE DIGITAR E LIGUE!</b></p>
-                </div>
-                <div class="flow-step flow-step-highlight">
-                  <span class="flow-num">05</span>
-                  <strong>Fechar &amp; Comissão</strong>
-                  <p>Priorize <b>Delivery (COD)</b>, emita recibo e mova para Venda Realizada (R$ 76–161+).</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- BLOCO 2: ARGUMENTOS DE OURO -->
-            <div class="card" style="margin-bottom:20px;">
-              <div class="card-title">2️⃣ Argumentos de Ouro (O que mais converte)</div>
-              <div class="grid-3">
-                <div class="lesson-block" style="margin:0;">
-                  <h4>🚫 Zero Burocracia</h4>
-                  <p><strong>Sem CNH, sem emplacamento e sem IPVA!</strong> Autopropelidos até 1000W e 32 km/h — recebeu, já sai pilotando hoje.</p>
-                </div>
-                <div class="lesson-block" style="margin:0;">
-                  <h4>🔌 Tomada Comum (&lt; R$ 1,50)</h4>
-                  <p>Carregador <strong>bivolt (110V/220V)</strong> igual celular. Carrega à noite dormindo e elimina gasolina, óleo e filtro.</p>
-                </div>
-                <div class="lesson-block" style="margin:0;">
-                  <h4>💰 Economia Paga a Parcela</h4>
-                  <p>Compare o gasto mensal de gasolina/Uber com a parcela no cartão — <strong>a scooter se paga sozinha</strong>.</p>
-                </div>
-                <div class="lesson-block" style="margin:0;">
-                  <h4>👩 Persona Mulher / Mãe</h4>
-                  <p>Super leve (~50 kg), <strong>cesta/baú para mochila e compras</strong>, independência total sem depender de ônibus.</p>
-                </div>
-                <div class="lesson-block" style="margin:0;">
-                  <h4>👨 Persona Homem / Economia</h4>
-                  <p>Foco em <strong>economia extrema</strong>, conforto, autonomia média de ~40 km e zero custo de combustível.</p>
-                </div>
-                <div class="lesson-block" style="margin:0;">
-                  <h4>🛡️ Confiança &amp; Garantia</h4>
-                  <p><strong>90 dias de garantia</strong> (motor, módulo e bateria), assistência local, loja física parceira e <strong>pagamento na entrega</strong> nas capitais!</p>
-                </div>
-              </div>
-            </div>
-
-            <!-- BLOCO 3: REGRAS DO JOGO -->
-            <div class="card" style="margin-bottom:20px;">
-              <div class="card-title">3️⃣ Regras do Jogo (Delivery vs. Loja Parceira &amp; Padrão de Atendimento)</div>
-              <div class="grid-2">
-                <div class="lesson-block" style="margin:0;border-color:rgba(34,197,94,0.35);">
-                  <h4 style="color:var(--emerald);">🚚 Delivery em Domicílio (COD) — PRIORIDADE!</h4>
-                  <p>
-                    • Caminho de <strong>venda quase certa</strong>!<br/>
-                    • Entrega <strong>GRÁTIS e montada</strong> nas capitais/regiões diretas (Belém, Ananindeua, Marituba, Manaus, Santarém, Belterra, Itaituba).<br/>
-                    • Cliente só paga na entrega (PIX ou cartão 12x).<br/>
-                    • Interior via barco/transportadora (ex: Barcarena, Salinópolis, Tabatinga): <strong>pagamento antecipado + frete cliente</strong>.
-                  </p>
-                </div>
-                <div class="lesson-block" style="margin:0;border-color:rgba(245,158,11,0.35);">
-                  <h4 style="color:var(--amber);">🏪 Retirada / Visita em Loja Parceira</h4>
-                  <p>
-                    • Use apenas quando o cliente fizer muita questão de <strong>test-drive físico</strong> (tem maior risco de procrastinação/furo).<br/>
-                    • <strong>Nunca deixe agenda aberta:</strong> feche com Escolha Dupla (<em>"amanhã de manhã ou à tarde?"</em>).<br/>
-                    • Horário das lojas: Seg–Sex 8h–12h e 14h–17h40 (STM 17h30) | Sáb 8h–12h.<br/>
-                    • Sempre avise no grupo de agendamentos (nome, telefone, horário e modelo).
-                  </p>
-                </div>
-              </div>
-
-              <div class="lock-instruction" style="margin-top:16px;user-select:text;">
-                <strong>⚡ Padrão Inegociável do Atendimento Mundial:</strong>
-                1) Sempre clique em <b>Assumir</b> antes de responder ·
-                2) Mensagens curtas (2–3 linhas) terminando com pergunta ·
-                3) <b>ZERO boleto/carnê</b> (somente PIX ou cartão até 12x) ·
-                4) Desconto à vista máximo: <b>R$ 100</b> ·
-                5) Sempre use a <b>Trava de Leitura</b> na aba Scripts para mandar o vídeo certo do Instagram junto!
-              </div>
-
-              <div style="margin-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
-                <label class="checklist-item" style="margin:0;flex:1;min-width:260px;">
-                  <input type="checkbox" id="onboarding-ack-check" />
-                  <span>Li e entendi o fluxo de vendas, os argumentos de ouro e as regras do jogo!</span>
-                </label>
-                <button class="btn btn-primary" id="finish-onboarding-btn-bottom">
-                  ✅ Concluir Treinamento e ir para o Painel →
-                </button>
-              </div>
-            </div>
+            <div id="guided-onboarding-root"></div>
           </div>
 
           <!-- ACADEMIA COMPLETA (6 MÓDULOS) -->

@@ -20,6 +20,9 @@
   const defaultState = {
     triaged: null, // null | 'beginner' | 'experienced'
     onboardingDone: false,
+    onboardingStep: 0,
+    onboardingCompletedSteps: [],
+    onboardingCompletedAt: null,
     sellerName: '',
     completedModules: [],
     checkedItems: {},
@@ -50,7 +53,7 @@
   }
 
   function calcXP() {
-    let xp = state.onboardingDone ? 150 : 0;
+    let xp = state.onboardingDone ? 250 : (state.onboardingCompletedSteps?.length || 0) * 35;
     state.completedModules.forEach((id) => {
       const mod = DATA.trainingModules.find((m) => m.id === id);
       if (mod) xp += mod.xp;
@@ -74,6 +77,8 @@
   function updateProgressUI() {
     const xp = calcXP();
     const pct = Math.min(100, Math.round((xp / 2000) * 100));
+    const stepDone = state.onboardingCompletedSteps?.length || 0;
+    const totalSteps = DATA.guidedOnboardingSteps?.length || 6;
 
     const levelEl = document.getElementById('seller-level');
     const xpEl = document.getElementById('seller-xp');
@@ -86,8 +91,8 @@
     if (barEl) barEl.style.width = `${pct}%`;
     if (modTxt) {
       modTxt.textContent = state.onboardingDone
-        ? `✅ Onboarding · ${state.completedModules.length}/6`
-        : 'Onboarding pendente';
+        ? '✅ Trilha Concluída!'
+        : `Passo ${stepDone}/${totalSteps} concluído`;
     }
     if (certTxt) {
       certTxt.textContent = state.examCertified ? '✅ Certificado!' : 'Prova pendente';
@@ -204,26 +209,62 @@
     document.getElementById('sidebar-backdrop')?.classList.remove('open');
   }
 
+  let refreshGuidedUI = null;
+
   function initTriageAndNav() {
     const overlay = document.getElementById('triage-overlay');
+    const triageNameIn = document.getElementById('triage-name-input');
+    const triageErr = document.getElementById('triage-name-error');
+    const sidebarNameIn = document.getElementById('seller-name-input');
 
-    const openTriage = () => overlay?.classList.add('open');
+    const syncName = (val) => {
+      state.sellerName = (val || '').trim();
+      if (triageNameIn && triageNameIn.value !== state.sellerName) triageNameIn.value = state.sellerName;
+      if (sidebarNameIn && sidebarNameIn.value !== state.sellerName) sidebarNameIn.value = state.sellerName;
+      if (triageErr && state.sellerName) triageErr.style.display = 'none';
+      saveState();
+      if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
+    };
+
+    if (triageNameIn) {
+      triageNameIn.value = state.sellerName || '';
+      triageNameIn.addEventListener('input', () => {
+        if (triageNameIn.value.trim() && triageErr) triageErr.style.display = 'none';
+      });
+    }
+
+    const openTriage = () => {
+      if (triageNameIn) triageNameIn.value = state.sellerName || '';
+      if (triageErr) triageErr.style.display = 'none';
+      overlay?.classList.add('open');
+      setTimeout(() => triageNameIn?.focus(), 80);
+    };
     const closeTriage = () => overlay?.classList.remove('open');
 
     document.getElementById('triage-beginner-btn')?.addEventListener('click', () => {
+      const enteredName = (triageNameIn?.value || '').trim();
+      if (!enteredName) {
+        if (triageErr) triageErr.style.display = 'block';
+        triageNameIn?.focus();
+        return;
+      }
+      syncName(enteredName);
       state.triaged = 'beginner';
       saveState();
       closeTriage();
       switchView('onboarding');
-      showToast('Bem-vindo(a)! Comece pelo Treinamento Inicial.');
+      if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
+      showToast(`Bem-vindo(a), ${enteredName}! Vamos iniciar seu passo a passo ⚡`);
     });
 
     document.getElementById('triage-pro-btn')?.addEventListener('click', () => {
+      const enteredName = (triageNameIn?.value || '').trim();
+      if (enteredName) syncName(enteredName);
       state.triaged = 'experienced';
       saveState();
       closeTriage();
       switchView('scripts');
-      showToast('Painel de Vendas liberado! Boas vendas ⚡');
+      showToast(enteredName ? `Painel liberado, ${enteredName}! Boas vendas ⚡` : 'Painel de Vendas liberado! Boas vendas ⚡');
     });
 
     document.getElementById('reopen-triage-btn')?.addEventListener('click', () => {
@@ -264,12 +305,13 @@
       }
     });
 
-    const nameInput = document.getElementById('seller-name-input');
-    if (nameInput) {
-      nameInput.value = state.sellerName || '';
-      nameInput.addEventListener('input', (e) => {
+    if (sidebarNameIn) {
+      sidebarNameIn.value = state.sellerName || '';
+      sidebarNameIn.addEventListener('input', (e) => {
         state.sellerName = e.target.value.trim();
+        if (triageNameIn) triageNameIn.value = state.sellerName;
         saveState();
+        if (typeof refreshGuidedUI === 'function') refreshGuidedUI();
       });
     }
   }
@@ -1122,30 +1164,300 @@
   }
 
   // =========================================================
-  // MÓDULO A: TREINAMENTO INICIAL (ONBOARDING) + ACADEMIA + PROVA
+  // MÓDULO A: TREINAMENTO INICIAL GUIADO PASSO A PASSO + CARD DE PARABÉNS
   // =========================================================
   function initOnboardingModule() {
-    const finishOnboarding = () => {
+    const steps = DATA.guidedOnboardingSteps || [];
+    let reviewingSteps = false;
+    let selectedCheckOpt = null;
+
+    if (!Array.isArray(state.onboardingCompletedSteps)) state.onboardingCompletedSteps = [];
+
+    const completeAllAndShowCard = () => {
       state.onboardingDone = true;
-      state.triaged = 'experienced';
+      state.onboardingCompletedSteps = steps.map((s) => s.step);
+      if (!state.onboardingCompletedAt) {
+        state.onboardingCompletedAt = new Date().toLocaleString('pt-BR', {
+          day: '2-digit',
+          month: '2-digit',
+          year: 'numeric',
+          hour: '2-digit',
+          minute: '2-digit'
+        });
+      }
+      reviewingSteps = false;
       saveState();
-      const cb = document.getElementById('onboarding-ack-check');
-      if (cb) cb.checked = true;
-      switchView('scripts');
-      showToast('Treinamento Inicial concluído! (+150 XP) Bem-vindo ao Painel de Vendas ⚡');
+      renderGuidedOnboarding();
+      showToast(`🎉 Parabéns, ${state.sellerName || 'Vendedor(a)'}! Treinamento concluído (+250 XP)!`);
     };
 
-    document.getElementById('finish-onboarding-btn')?.addEventListener('click', finishOnboarding);
-    document.getElementById('finish-onboarding-btn-bottom')?.addEventListener('click', finishOnboarding);
+    document.getElementById('finish-onboarding-btn')?.addEventListener('click', () => {
+      switchView('scripts');
+      showToast('Painel de Vendas aberto! Você pode continuar seu treinamento quando quiser.');
+    });
 
-    const ackCb = document.getElementById('onboarding-ack-check');
-    if (ackCb) {
-      ackCb.checked = !!state.onboardingDone;
-      ackCb.addEventListener('change', () => {
-        state.onboardingDone = ackCb.checked;
-        saveState();
+    const renderGuidedOnboarding = () => {
+      const root = document.getElementById('guided-onboarding-root');
+      if (!root) return;
+
+      const seller = state.sellerName || 'Vendedor(a)';
+      const doneSet = new Set(state.onboardingCompletedSteps || []);
+      const total = steps.length;
+      const doneCount = doneSet.size;
+      const pct = Math.round((doneCount / total) * 100);
+
+      // CARD DE PARABÉNS AO FINAL DO TREINAMENTO
+      if (state.onboardingDone && !reviewingSteps) {
+        const finishedAt = state.onboardingCompletedAt || new Date().toLocaleDateString('pt-BR');
+        root.innerHTML = `
+          <div class="congrats-card" id="congrats-printable">
+            <div class="congrats-trophy">🏆</div>
+            <span class="badge badge-emerald" style="font-size:0.78rem;padding:5px 14px;">
+              TREINAMENTO INICIAL CONCLUÍDO COM SUCESSO
+            </span>
+            <h2 style="font-size:1.7rem;margin-top:14px;">Parabéns por concluir o treinamento,</h2>
+            <div class="congrats-name">${escapeHtml(seller)}! 🎉</div>
+            <p style="max-width:580px;margin:0 auto;color:var(--text-secondary);font-size:0.95rem;">
+              Você completou todos os <strong>${total} passos de estudo</strong> da <strong>Mundial Mobilidade Elétrica</strong> e dominou o fluxo de vendas, argumentos de ouro, regras de entrega (PA &amp; AM), simulações InfiniteTap, garantia de 90 dias e o uso dos scripts com Trava de Leitura!
+            </p>
+
+            <div class="congrats-badges">
+              <span class="badge badge-emerald">✅ ${total}/${total} Passos Concluídos</span>
+              <span class="badge badge-volt">⚡ +250 XP Desbloqueados</span>
+              <span class="badge badge-sky">📅 Concluído em ${escapeHtml(finishedAt)}</span>
+            </div>
+
+            <div style="display:flex;justify-content:center;gap:12px;flex-wrap:wrap;">
+              <button type="button" class="btn btn-primary" id="congrats-go-panel">
+                🚀 Ir para o Painel de Vendas
+              </button>
+              <button type="button" class="btn btn-emerald" id="congrats-copy-proof">
+                📋 Copiar Comprovante p/ Grupo WhatsApp
+              </button>
+              <button type="button" class="btn btn-secondary" onclick="window.print()">
+                🖨️ Salvar / Imprimir Card
+              </button>
+              <button type="button" class="btn btn-secondary" id="congrats-review-btn">
+                📖 Revisar Passos
+              </button>
+            </div>
+          </div>
+        `;
+
+        document.getElementById('congrats-go-panel')?.addEventListener('click', () => {
+          state.triaged = 'experienced';
+          saveState();
+          switchView('scripts');
+          showToast(`Boas vendas, ${seller}! ⚡`);
+        });
+
+        document.getElementById('congrats-copy-proof')?.addEventListener('click', () => {
+          const proof =
+            `✅ *Treinamento Inicial Concluído — Mundial Mobilidade* ⚡\n` +
+            `• Vendedor(a): ${seller}\n` +
+            `• Progresso: ${total}/${total} passos concluídos (100%)\n` +
+            `• Data: ${finishedAt}\n` +
+            `Pronto(a) para iniciar os atendimentos! 🚀`;
+          copyText(proof, 'Comprovante copiado! Cole no grupo Comercial.');
+        });
+
+        document.getElementById('congrats-review-btn')?.addEventListener('click', () => {
+          reviewingSteps = true;
+          state.onboardingStep = 0;
+          selectedCheckOpt = null;
+          renderGuidedOnboarding();
+        });
+        return;
+      }
+
+      // STEPPER GUIADO PASSO A PASSO
+      const idx = Math.max(0, Math.min(total - 1, state.onboardingStep || 0));
+      const cur = steps[idx];
+      const isStepDone = doneSet.has(cur.step);
+      const maxUnlockedIdx = Math.min(total - 1, doneCount);
+
+      root.innerHTML = `
+        <div class="stepper-header">
+          <div class="stepper-top-row">
+            <div>
+              <div style="font-size:0.8rem;color:var(--volt);font-weight:700;text-transform:uppercase;letter-spacing:0.05em;">
+                Acompanhamento de Estudo · Olá, ${escapeHtml(seller)}!
+              </div>
+              <div style="font-size:0.86rem;color:var(--text-secondary);margin-top:2px;">
+                Siga a ordem do Passo 1 ao Passo ${total}. Ao concluir todos, seu <strong>Card de Parabéns</strong> será liberado!
+              </div>
+            </div>
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span class="badge badge-volt">${doneCount}/${total} concluídos (${pct}%)</span>
+              ${state.onboardingDone ? `<button type="button" class="btn btn-emerald btn-sm" id="back-to-congrats-btn">🏆 Ver meu Card</button>` : ''}
+            </div>
+          </div>
+
+          <div class="xp-bar" style="margin-bottom:14px;height:8px;">
+            <div class="xp-bar-fill" style="width:${pct}%;"></div>
+          </div>
+
+          <div class="stepper-dots">
+            ${steps
+              .map((s, i) => {
+                const done = doneSet.has(s.step);
+                const active = i === idx;
+                const locked = i > maxUnlockedIdx && !done;
+                return `
+                  <button
+                    type="button"
+                    class="step-pill ${active ? 'active' : ''} ${done && !active ? 'done' : ''}"
+                    data-step-idx="${i}"
+                    ${locked ? 'disabled' : ''}
+                  >
+                    <span class="step-pill-num">${done ? '✓' : s.step}</span>
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">Passo ${s.step}</span>
+                  </button>
+                `;
+              })
+              .join('')}
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
+            <div>
+              <span class="badge badge-volt">PASSO ${cur.step} DE ${total} · ⏱ ${escapeHtml(cur.duration)}</span>
+              <h3 style="font-size:1.35rem;margin-top:8px;">${escapeHtml(cur.title)}</h3>
+              <p style="font-size:0.9rem;color:var(--text-secondary);margin-top:3px;">${escapeHtml(cur.subtitle)}</p>
+            </div>
+            ${isStepDone ? '<span class="badge badge-emerald" style="padding:6px 12px;">✅ Passo Concluído</span>' : ''}
+          </div>
+
+          <div class="grid-2">
+            ${cur.cards
+              .map(
+                (c) => `
+                <div class="lesson-block" style="margin:0;">
+                  <h4>${escapeHtml(c.heading)}</h4>
+                  <p>${formatMarkdownLite(c.text)}</p>
+                </div>
+              `
+              )
+              .join('')}
+          </div>
+
+          <!-- CHECK DE APRENDIZADO DO PASSO -->
+          <div class="step-check-box">
+            <div style="font-size:0.74rem;font-weight:700;text-transform:uppercase;color:var(--volt);letter-spacing:0.05em;margin-bottom:6px;">
+              🎯 Check de Aprendizado (para liberar o próximo passo)
+            </div>
+            <div style="font-weight:600;font-size:0.95rem;margin-bottom:12px;">${escapeHtml(cur.check.question)}</div>
+
+            <div>
+              ${cur.check.options
+                .map((opt, optIdx) => {
+                  const chosen = isStepDone ? cur.check.correct : selectedCheckOpt;
+                  let cls = 'quiz-option';
+                  if (chosen !== null) {
+                    if (optIdx === cur.check.correct && (isStepDone || chosen === cur.check.correct)) cls += ' correct';
+                    else if (optIdx === chosen && chosen !== cur.check.correct) cls += ' wrong';
+                  }
+                  return `
+                    <button type="button" class="${cls}" data-step-opt="${optIdx}" ${isStepDone ? 'disabled' : ''}>
+                      <strong style="color:var(--volt);">${String.fromCharCode(65 + optIdx)})</strong>
+                      <span>${escapeHtml(opt)}</span>
+                    </button>
+                  `;
+                })
+                .join('')}
+            </div>
+
+            ${
+              isStepDone
+                ? `<div style="margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--emerald-soft);color:#dcfce7;font-size:0.86rem;">
+                     ✅ <strong>${escapeHtml(cur.check.successMsg)}</strong>
+                   </div>`
+                : selectedCheckOpt !== null && selectedCheckOpt !== cur.check.correct
+                  ? `<div style="margin-top:10px;padding:11px 13px;border-radius:10px;background:var(--rose-soft);color:#fecdd3;font-size:0.86rem;">
+                       ❌ ${escapeHtml(cur.check.errorMsg)} Tente selecionar a alternativa correta acima!
+                     </div>`
+                  : ''
+            }
+          </div>
+
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;gap:12px;flex-wrap:wrap;">
+            <button type="button" class="btn btn-secondary" id="step-prev-btn" ${idx === 0 ? 'disabled' : ''}>
+              ← Passo Anterior
+            </button>
+
+            ${
+              idx + 1 < total
+                ? `<button type="button" class="btn ${isStepDone ? 'btn-primary' : 'btn-locked'}" id="step-next-btn" ${isStepDone ? '' : 'disabled'}>
+                     ${isStepDone ? `Avançar para o Passo ${cur.step + 1} →` : '🔒 Responda o check acima para avançar'}
+                   </button>`
+                : `<button type="button" class="btn ${isStepDone ? 'btn-emerald' : 'btn-locked'}" id="step-finish-btn" ${isStepDone ? '' : 'disabled'}>
+                     ${isStepDone ? '🏆 Finalizar Treinamento &amp; Ver Card de Parabéns!' : '🔒 Responda o check final para concluir'}
+                   </button>`
+            }
+          </div>
+        </div>
+      `;
+
+      // Wire step dot clicks
+      root.querySelectorAll('.step-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          if (btn.disabled) return;
+          state.onboardingStep = parseInt(btn.dataset.stepIdx, 10);
+          selectedCheckOpt = null;
+          saveState();
+          renderGuidedOnboarding();
+        });
       });
-    }
+
+      document.getElementById('back-to-congrats-btn')?.addEventListener('click', () => {
+        reviewingSteps = false;
+        renderGuidedOnboarding();
+      });
+
+      // Wire quick check options
+      root.querySelectorAll('[data-step-opt]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const optIdx = parseInt(btn.dataset.stepOpt, 10);
+          selectedCheckOpt = optIdx;
+          if (optIdx === cur.check.correct) {
+            if (!state.onboardingCompletedSteps.includes(cur.step)) {
+              state.onboardingCompletedSteps.push(cur.step);
+              saveState();
+            }
+            showToast(`Passo ${cur.step} concluído! (+35 XP)`);
+          }
+          renderGuidedOnboarding();
+        });
+      });
+
+      document.getElementById('step-prev-btn')?.addEventListener('click', () => {
+        if (idx > 0) {
+          state.onboardingStep = idx - 1;
+          selectedCheckOpt = null;
+          saveState();
+          renderGuidedOnboarding();
+        }
+      });
+
+      document.getElementById('step-next-btn')?.addEventListener('click', () => {
+        if (!isStepDone) return;
+        state.onboardingStep = idx + 1;
+        selectedCheckOpt = null;
+        saveState();
+        renderGuidedOnboarding();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+
+      document.getElementById('step-finish-btn')?.addEventListener('click', () => {
+        if (!isStepDone) return;
+        completeAllAndShowCard();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    };
+
+    refreshGuidedUI = renderGuidedOnboarding;
+    renderGuidedOnboarding();
 
     // Onboarding subtabs
     document.querySelectorAll('#onboarding-subtabs .subtab-btn').forEach((btn) => {

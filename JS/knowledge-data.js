@@ -1578,5 +1578,221 @@ window.MUNDIAL_DATA = {
       mediaInstruction: 'Confira a cidade na aba "Consulta de Entrega" antes de enviar!',
       snippet: 'tem entrega montada ou loja parceira em [Cidade]'
     }
+  ],
+
+  // =========================================================
+  // TRILHA GUIADA DE PRIMEIRO ACESSO (6 PASSOS COM ACOMPANHAMENTO)
+  // =========================================================
+  guidedOnboardingSteps: [
+    {
+      step: 1,
+      title: 'Como Vendemos na Mundial',
+      subtitle: 'Entenda o fluxo completo do anúncio até sua comissão garantida.',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '1. O Lead chega via Anúncio (Meta Ads)',
+          text: 'O cliente vê nosso anúncio no Instagram/Facebook e cai direto na fila geral do WhatsApp no CRM.'
+        },
+        {
+          heading: '2. Regra nº 1: Clique em "Assumir"',
+          text: 'O lead não é de ninguém até você clicar em **Assumir**. Só depois desse clique o atendimento trava no seu usuário e a comissão (R$ 76 a R$ 161+ por venda) passa a ser sua!'
+        },
+        {
+          heading: '3. Selecione a Loja & Dispare em 1 Clique',
+          text: 'Escolha o **Negócio/Loja** no Card do Lead (`Motos Belém`, `Scooters Manaus`, `Motos STM`, `Motos ITB`) — só assim o catálogo e o endereço aparecem no ícone de raio.'
+        },
+        {
+          heading: '4. Qualifique, Simule e Feche',
+          text: 'Descubra o uso do cliente, conduza para **Delivery (COD)** ou visita agendada, gere o recibo e mova para **Venda Realizada** após o pagamento!'
+        }
+      ],
+      check: {
+        question: 'Check rápido: Qual deve ser sua PRIMEIRA ação obrigatória no CRM assim que um lead novo chega?',
+        options: [
+          'Mandar um texto longo de 10 linhas explicando a empresa',
+          'Clicar em "Assumir" para vincular o atendimento e sua comissão, e selecionar a Loja no card',
+          'Pedir o CPF e o endereço antes mesmo de dar oi'
+        ],
+        correct: 1,
+        successMsg: 'Exato! Clicou em Assumir + selecionou a Loja = comissão protegida e catálogo liberado!',
+        errorMsg: 'Atenção: nunca responda antes de clicar em "Assumir" (você pode perder o lead e a comissão)!'
+      }
+    },
+    {
+      step: 2,
+      title: 'Argumentos de Ouro & Personas',
+      subtitle: 'O que faz o cliente querer comprar hoje mesmo.',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '🚫 Zero Burocracia (Autopropelido)',
+          text: '**NÃO precisa de CNH, NÃO precisa emplacar e NÃO paga IPVA!** Nossos modelos seguem a lei de autopropelidos: até **1.000W** e **32 km/h**.'
+        },
+        {
+          heading: '🔌 Tomada Comum (< R$ 1,50/carga)',
+          text: 'Carregador **bivolt (110V/220V)** igual celular. Dica de ouro: diga que o cliente coloca à noite dormindo e acorda com ela 100% pronta (~40 km de autonomia)!'
+        },
+        {
+          heading: '👩 Persona 1 — Mãe / Mulher Prática',
+          text: 'Foque em **leveza (~50 kg)**, **cesta/baú** para mochila dos filhos e compras, e independência total sem depender de ônibus ou Uber.'
+        },
+        {
+          heading: '👨 Persona 2 — Homem Focado em Economia',
+          text: 'Foque em **zerar gasolina, troca de óleo, filtro e IPVA** — a economia mensal sozinha já paga a parcela da scooter!'
+        }
+      ],
+      check: {
+        question: 'Check rápido: Por que NÃO vendemos modelos de 3000W e qual a melhor forma de falar do carregamento?',
+        options: [
+          'Porque acima de 1000W/32 km/h a lei exige CNH e placa; e no carregamento falamos que carrega à noite na tomada comum gastando menos de R$ 1,50',
+          'Porque 3000W não existe e a scooter carrega em 10 minutos na tomada 380V',
+          'Porque todas exigem CNH categoria A mesmo sendo elétricas'
+        ],
+        correct: 0,
+        successMsg: 'Perfeito! Você já domina o principal diferencial competitivo da Mundial!',
+        errorMsg: 'Lembre-se: até 1000W e 32 km/h = isento de CNH e placa. Carrega na tomada comum bivolt à noite (< R$ 1,50)!'
+      }
+    },
+    {
+      step: 3,
+      title: 'Delivery (COD) vs. Loja Parceira & Cidades',
+      subtitle: 'Onde entregamos grátis, onde enviamos de barco e como fechar.',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '🚚 Prioridade Máxima: Delivery (COD)',
+          text: 'Entrega em domicílio = **venda quase certa**! Nas capitais e regiões diretas (**Belém, Ananindeua, Marituba, Benevides, Icoaraci, Manaus, Santarém, Belterra, Itaituba**) entregamos **GRÁTIS e montada** e o cliente só paga na entrega!'
+        },
+        {
+          heading: '⛵ Interior do PA e AM (Barco / Transportadora)',
+          text: 'Para cidades como **Barcarena, Bragança, Salinópolis, Paragominas, Oriximiná, Tabatinga e Manicoré**, enviamos via barco/transportadora com **PAGAMENTO ANTECIPADO** e frete por conta do cliente.'
+        },
+        {
+          heading: '🛑 Fora do PA e AM = Desqualificar',
+          text: 'Atuamos **SOMENTE no Pará (PA) e Amazonas (AM)**. Leads de outros estados (BA, GO, RR, etc.) devem ser encerrados e desqualificados rápido.'
+        },
+        {
+          heading: '🏪 Visita na Loja (Só se fizer questão)',
+          text: 'Tem maior risco de furo (no-show). Se agendar, use **Escolha Dupla** (*"amanhã de manhã ou à tarde?"*). Horário: Seg–Sex 8h–12h e 14h–17h40 (STM 17h30) | Sáb 8h–12h.'
+        }
+      ],
+      check: {
+        question: 'Check rápido: Um cliente de Barcarena (PA) quer entrega grátis pagando só na hora que chegar. O que responder?',
+        options: [
+          'Confirmar entrega grátis e pagamento só na entrega (COD)',
+          'Explicar que para Barcarena enviamos pelo barco saindo de Belém, com pagamento ANTECIPADO e frete por conta do cliente',
+          'Dizer que não atendemos nenhuma cidade do Pará'
+        ],
+        correct: 1,
+        successMsg: 'Na mosca! Capitais/RM = Grátis COD. Interior de barco/transportadora (como Barcarena) = Pagamento Antecipado + frete cliente!',
+        errorMsg: 'Cuidado! Só capitais e regiões metropolitanas têm entrega grátis COD. Barcarena vai de barco com pagamento antecipado!'
+      }
+    },
+    {
+      step: 4,
+      title: 'Pagamentos, Simulação & Descontos',
+      subtitle: 'Regras financeiras para nunca perder margem nem tempo.',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '💳 Somente PIX/Dinheiro ou Cartão até 12x',
+          text: 'Aceitamos à vista ou **Cartão de Crédito em até 12x** (InfiniteTap 1 Dia Útil: 10x = 11,06% | 12x = 12,40%). Sempre deixe claro que as parcelas são **no cartão de crédito**!'
+        },
+        {
+          heading: '🚫 ZERO Boleto, Carnê ou Financiamento',
+          text: 'A aprovação no boleto é de apenas 5% e trava a equipe. Se o lead insistir em boleto sem cartão/PIX, encerre educadamente e desqualifique rápido!'
+        },
+        {
+          heading: '🔄 Entrada + Cartão ou 2 Cartões',
+          text: 'O cliente pode dar qualquer entrada no PIX e parcelar o restante (ou dividir em 2 cartões). **Ordem no ato:** primeiro passa o cartão, depois recebe a entrada!'
+        },
+        {
+          heading: '💰 Limite de Desconto à Vista: R$ 100',
+          text: 'Nunca dê desconto de cara! Somente se o cliente pedir para fechar **à vista**, você tem autonomia de tirar no máximo **R$ 100,00**.'
+        }
+      ],
+      check: {
+        question: 'Check rápido: O cliente pediu boleto bancário ou R$ 400 de desconto à vista. Qual a conduta certa?',
+        options: [
+          'Aprovar o boleto em 24x e dar os R$ 400 de desconto',
+          'Informar que não trabalhamos com boleto (só PIX ou cartão até 12x) e segurar o desconto à vista no limite máximo autorizado de R$ 100',
+          'Ignorar o cliente sem responder'
+        ],
+        correct: 1,
+        successMsg: 'Excelente! Protegeu a margem (máx R$ 100 à vista) e aplicou o filtro de zero boleto!',
+        errorMsg: 'Lembre-se: ZERO boleto/financiamento e desconto máximo autorizado à vista é de R$ 100!'
+      }
+    },
+    {
+      step: 5,
+      title: 'Domínio Técnico & Garantia de 90 Dias',
+      subtitle: 'Responda com transparência para evitar problemas no pós-venda.',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '🌧️ Chuva: "Resistente à água" (NUNCA à prova d’água!)',
+          text: 'Use a analogia do celular: pegar chuva normal e guardar na sombra não dá problema, mas **NÃO pode passar em alagamento nem ficar submersa**.'
+        },
+        {
+          heading: '🔋 Bateria Chumbo/Grafeno (NÃO Lítio)',
+          text: 'Todas são **Chumbo/Grafeno** (~40 km). Não vendemos lítio porque só uma bateria de lítio custaria o preço da scooter inteira.'
+        },
+        {
+          heading: '⚖️ Peso & Ladeiras',
+          text: 'A scooter pesa ~50 kg, suporta **140 a 150 kg** com garupa e sobe ladeiras urbanas normais muito bem pelo torque elétrico (evitar ladeiras muito íngremes com excesso de peso).'
+        },
+        {
+          heading: '🛡️ Garantia Oficial de 90 Dias',
+          text: 'Cobre **Motor, Módulo e Bateria** (defeito de fábrica). **Retrovisor, carenagem e pneu furado NÃO entram** (mau uso/queda), mas temos assistência e todas as peças de reposição!'
+        }
+      ],
+      check: {
+        question: 'Check rápido: O que a garantia de 90 dias cobre e como devemos falar sobre chuva?',
+        options: [
+          'Cobre motor, módulo e bateria (defeito de fábrica); sobre chuva, dizemos que é RESISTENTE à água (não pode alagamento/submersão)',
+          'Cobre retrovisor e quedas por 1 ano; e dizemos que é 100% à prova d’água podendo atravessar enchente',
+          'Não oferecemos garantia e não pode ver nem garoa'
+        ],
+        correct: 0,
+        successMsg: 'Perfeito! Transparência técnica gera confiança e evita dores de cabeça no pós-venda!',
+        errorMsg: 'Atenção: Garantia = 90 dias para Motor, Módulo e Bateria. Chuva = RESISTENTE à água (proibido alagamento).'
+      }
+    },
+    {
+      step: 6,
+      title: 'Padrão de Mensagens, Trava de Leitura & Rotina',
+      subtitle: 'Último passo para dominar a operação diária de alta performance!',
+      duration: '2 min',
+      cards: [
+        {
+          heading: '✂️ Regra das 2 Linhas + Pergunta',
+          text: 'Textos longos assustam! Toda mensagem no WhatsApp deve ter no **máximo 2 linhas** e terminar sempre com uma **pergunta** conduzindo o cliente.'
+        },
+        {
+          heading: '📞 Perguntou Parcela ou Entrega? LIGUE!',
+          text: 'Quando o lead esquentar (perguntar parcela, entrada, prazo ou entrega), **PARE DE DIGITAR E LIGUE** — o telefone transmite segurança e fecha muito mais rápido!'
+        },
+        {
+          heading: '🔒 Use Sempre a Trava de Leitura nos Scripts',
+          text: 'Na aba **Scripts & Follow-ups**, leia a caixa de instrução (separe o vídeo no Instagram / confira a entrega), marque o checkbox e só então copie a mensagem limpa!'
+        },
+        {
+          heading: '⏰ Rotina & Suporte da Equipe',
+          text: '**Daily às 08h00** e **Checkpoint às 17h30** (Horário de Brasília). Dúvidas de estoque/entregas: **@Dant** · CRM/processo: **@Renner**. Nota Fiscal: coletar Nome, CPF, RG e Endereço (vai por e-mail).'
+        }
+      ],
+      check: {
+        question: 'Check final: Qual é o tamanho máximo dos scripts no WhatsApp e o que fazer quando o cliente perguntar de parcela/entrega?',
+        options: [
+          'Máximo 10 linhas e esperar o dia seguinte para responder',
+          'Máximo 2 linhas sempre terminando com pergunta — e quando perguntar parcela/entrega, PARAR DE DIGITAR E LIGAR!',
+          'Copiar a instrução junto com a mensagem para o cliente ler'
+        ],
+        correct: 1,
+        successMsg: 'Sensacional! Você completou todos os 6 passos — clique abaixo para receber seu Card de Conclusão! 🎉',
+        errorMsg: 'Revise: mensagens de no máximo 2 linhas + pergunta, e lead perguntou parcela/entrega = LIGUE!'
+      }
+    }
   ]
 };
